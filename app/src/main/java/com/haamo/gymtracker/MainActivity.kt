@@ -82,12 +82,12 @@ class GymStore(context: Context) {
         prefs.edit().putFloat("weight", v).apply()
     }
 
-    fun setCalorieGoal(v: Int) {
+    fun updateCalorieGoal(v: Int) {
         calorieGoal = v
         prefs.edit().putInt("calorieGoal", v).apply()
     }
 
-    fun setProteinGoal(v: Int) {
+    fun updateProteinGoal(v: Int) {
         proteinGoal = v
         prefs.edit().putInt("proteinGoal", v).apply()
     }
@@ -121,7 +121,7 @@ class GymStore(context: Context) {
         prefs.edit().putString("done_${today()}", doneExercises.joinToString("|")).apply()
     }
 
-    fun setWorkoutSeconds(v: Int) {
+    fun updateWorkoutSeconds(v: Int) {
         workoutSeconds = v
         prefs.edit().putInt("seconds_${today()}", v).apply()
     }
@@ -332,7 +332,7 @@ fun WorkoutScreen(store: GymStore) {
         while (running) {
             kotlinx.coroutines.delay(1000)
             seconds++
-            store.setWorkoutSeconds(seconds)
+            store.updateWorkoutSeconds(seconds)
         }
     }
 
@@ -399,7 +399,7 @@ fun WorkoutScreen(store: GymStore) {
                 enabled = !running && seconds > 0,
                 onClick = {
                     seconds = 0
-                    store.setWorkoutSeconds(0)
+                    store.updateWorkoutSeconds(0)
                 },
                 modifier = Modifier.width(100.dp)
             ) {
@@ -590,7 +590,7 @@ fun ProfileScreen(store: GymStore) {
                 modifier = Modifier.weight(1f)
             )
             Spacer(Modifier.width(8.dp))
-            Button(onClick = { calorieGoal.toIntOrNull()?.let(store::setCalorieGoal) }) {
+            Button(onClick = { calorieGoal.toIntOrNull()?.let(store::updateCalorieGoal) }) {
                 Text("Save")
             }
         }
@@ -607,7 +607,7 @@ fun ProfileScreen(store: GymStore) {
                 modifier = Modifier.weight(1f)
             )
             Spacer(Modifier.width(8.dp))
-            Button(onClick = { proteinGoal.toIntOrNull()?.let(store::setProteinGoal) }) {
+            Button(onClick = { proteinGoal.toIntOrNull()?.let(store::updateProteinGoal) }) {
                 Text("Save")
             }
         }
