@@ -13,10 +13,9 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - uses: android-actions/setup-android@v3
       - name: Generate Gradle wrapper
         run: gradle wrapper --gradle-version 8.9
-      - name: Install Android SDK platform
-        run: yes | sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: chmod +x gradlew
       - run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
